@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  # Đây là Message Broker (Người trung gian)
+  my_rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"    # Cổng để App gửi tin nhắn
+      - "15672:15672"  # Cổng để vào trang quản trị Web
+    environment:
+      RABBITMQ_DEFAULT_USER: user
+      RABBITMQ_DEFAULT_PASS: password
+
+  producer:
+    build: ./producer
+    depends_on:
+      - my_rabbitmq
+
+  consumer:
+    build: ./consumer
+    depends_on:
+      - my_rabbitmq
